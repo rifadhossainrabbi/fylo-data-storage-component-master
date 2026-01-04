@@ -1,0 +1,278 @@
+:root {
+  /* Font Family */
+  --fontFamily: "Raleway",
+    sans-serif;
+  /* Color */
+  /* ### Primary */
+
+  --gradient: hsl(6, 100%, 80%), hsl(335, 100%, 65%);
+
+  /* ### Neutral */
+
+  --blue200: hsl(243, 100%, 93%);
+  --grayishBlue: hsl(229, 7%, 55%);
+  --blue850: hsl(228, 56%, 26%);
+  --blue950: hsl(229, 57%, 11%);
+}
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--blue950);
+  background-image: url('/images/bg-desktop.png');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: contain;
+  background-position: bottom;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  font-family: var(--fontFamily);
+}
+
+.main_container {
+  max-width: 1100px;
+  /* display: flex;
+  gap: 3rem; */
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  position: absolute;
+  top: 30%;
+  left: 20%;
+}
+
+.container_1 {
+  background-color: var(--blue850);
+  width: 350px;
+  height: auto;
+  padding: 2rem 2.5rem;
+  border-radius: .6rem 4rem .6rem .6rem;
+}
+
+.content {
+  /* margin-right: 150px; */
+}
+
+.content .logo {
+  width: 125px;
+  height: initial;
+}
+
+.icon_pic {
+  display: flex;
+  height: 45px;
+  width: 25px;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.icon_pic img {
+  padding: .5rem;
+  border-radius: .2rem;
+  background-color: transparent;
+  transition: 0.2s ease;
+}
+
+.icon_pic img:hover {
+  background-color: var(--blue950);
+}
+
+/* .icon_pic img:nth-child(3){
+  padding: .4rem .3rem;
+} */
+
+.container_2 {
+  width: 600px;
+  background-color: var(--blue850);
+  padding: 2rem;
+  border-radius: .6rem;
+  position: absolute;
+  top: 19%;
+  left: 45%;
+}
+
+.container_2 p {
+  color: var(--blue200);
+  margin-bottom: 9px;
+}
+
+.storage_meter {
+  width: 500px;
+  height: 15px;
+  background-color: var(--blue950);
+  border-radius: 1rem;
+  position: relative;
+}
+
+.linear_color {
+  width: 380px;
+  height: 15px;
+  background-image: linear-gradient(to right, hsl(6, 100%, 80%), hsl(335, 100%, 65%));
+  border-radius: 1rem;
+}
+
+.circle {
+  background-color: white;
+  border-radius: 50%;
+  height: 12px;
+  width: 12px;
+  position: absolute;
+  top: 1px;
+  right: 122px;
+}
+
+.storage_count {
+  display: flex;
+  justify-content: space-between;
+  color: var(--blue200);
+  margin-top: 9px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.bubble {
+  background: white;
+  color: black;
+  padding: 1rem 2rem;
+  border-radius: 5px 5px 0 5px;
+  font-weight: 700;
+  width: 175px;
+  height: 72px;
+  position: relative;
+  display: flex;
+}
+
+.bubble {
+  display: flex;
+  gap: 15px;
+  font-size: 1.9rem;
+}
+
+.bubble span {
+  font-size: 11px;
+  position: relative;
+  top: 15px;
+  color: var(--blue850);
+  opacity: .5;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -14px;
+  width: 5px;
+  /* height: -130px; */
+  border-left: 15px solid transparent;
+  border-right: 0 solid transparent;
+  border-top: 15px solid white;
+}
+
+.bubble_box {
+  position: absolute;
+  top: -45px;
+  right: 71px;
+}
+@media (max-width: 500px) {
+
+  body {
+    background-image: url('/images/bg-mobile.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: block;
+    place-content: center;
+    padding: 2rem 3rem;
+  }
+
+  .main_container {
+    position: static;
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    width: 100%;
+    gap: .5rem;
+  }
+
+  .container_1 {
+    width: 100%;
+    max-width: 400px;
+    min-height: 200px;
+    margin-bottom: -2rem;
+  }
+
+  .container_1 .content .logo{
+    margin-bottom: 1rem;
+    width: 200px;
+  }
+
+  .container_1 .icon_pic img{
+    width: 80px;
+    height: 60px;
+    padding: .8rem;
+    border-radius: .8rem;
+  }
+
+  .container_2 {
+    position: static;
+    width: 100%;
+    max-width: 400px;
+    min-height: 200px;
+    margin-top: 1rem;
+    text-align: center;
+    position: relative;
+    left: auto;
+    border-radius: .8rem;
+  }
+
+  .container_2 p {
+    margin-bottom: 2rem;
+  }
+
+  .storage_meter {
+    width: 100%;
+  }
+
+  .storage_meter{
+    height: 25px;
+  }
+
+  .circle{
+    height: 20px;
+    width: 20px;
+    margin-top: 2px;
+    right: 105px;
+  }
+
+  .linear_color {
+    width: 70%;
+    height: 25px;
+  }
+
+  .bubble_box {
+    position: static;
+    margin: 1rem auto 0 auto;
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    top: 140px;
+    left: 70px;
+  }
+
+  .bubble {
+    margin: 0 auto;
+    border-radius: .5rem;
+  }
+
+  .bubble::after {
+    display: none;
+  }
+
+}
